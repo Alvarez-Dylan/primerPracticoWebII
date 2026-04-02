@@ -1,0 +1,42 @@
+<%- include('../../components/header') %>
+
+<h2>Nueva Cancha</h2>
+<% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+<% } %>
+<% if (tipos.length === 0) { %>
+    <div class="alert alert-warning">
+        Primero necesitás crear al menos un tipo de cancha. 
+        <a href="/admin/canchas">Ir a tipos</a>
+    </div>
+<% } %>
+<form method="POST" action="/admin/canchas">
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input type="text" name="nombre" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Tipo</label>
+        <select name="tipo_id" class="form-select" required>
+            <option value="">Seleccioná un tipo...</option>
+            <% tipos.forEach(t => { %>
+                <option value="<%= t.id %>"><%= t.nombre %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Precio por hora</label>
+        <input type="number" name="precio_por_hora" class="form-control" step="0.01" min="0" required>
+    </div>
+    <div class="mb-3">
+        <label>Estado</label>
+        <select name="estado" class="form-select">
+            <option value="activa">Activa</option>
+            <option value="inactiva">Inactiva</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a href="/admin/canchas" class="btn btn-secondary">Cancelar</a>
+</form>
+
+<%- include('../../components/footer') %>

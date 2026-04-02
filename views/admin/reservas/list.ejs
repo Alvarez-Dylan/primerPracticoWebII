@@ -1,0 +1,51 @@
+<%- include('../../components/header') %>
+
+<h2>Todas las Reservas</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Usuario</th>
+            <th>Cancha</th>
+            <th>Fecha</th>
+            <th>Horario</th>
+            <th>Estado</th>
+            <th>Cambiar estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% reservas.forEach(r => { %>
+        <tr>
+            <td><%= r.usuario ? r.usuario.nombreCompleto : '-' %></td>
+            <td><%= r.horario && r.horario.cancha ? r.horario.cancha.nombre : '-' %></td>
+            <td><%= r.horario ? r.horario.fecha : '-' %></td>
+            <td><%= r.horario ? r.horario.hora_inicio + ' - ' + r.horario.hora_fin : '-' %></td>
+            <td>
+                <span class="badge <%= r.estado === 'confirmada' ? 'bg-success' : 'bg-secondary' %>">
+                    <%= r.estado %>
+                </span>
+            </td>
+            <td>
+                <form method="POST" action="/admin/reservas/<%= r.id %>/estado" class="d-flex gap-1">
+                    <select name="estado" class="form-select form-select-sm">
+                        <option value="confirmada" <%= r.estado === 'confirmada' ? 'selected' : '' %>>
+                            Confirmada
+                        </option>
+                        <option value="cancelada" <%= r.estado === 'cancelada' ? 'selected' : '' %>>
+                            Cancelada
+                        </option>
+                    </select>
+                    <button type="submit" class="btn btn-sm btn-outline-primary">OK</button>
+                </form>
+            </td>
+        </tr>
+        <% }) %>
+        <% if (reservas.length === 0) { %>
+        <tr>
+            <td colspan="6" class="text-center text-muted">No hay reservas registradas</td>
+        </tr>
+        <% } %>
+    </tbody>
+</table>
+
+<%- include('../../components/footer') %>

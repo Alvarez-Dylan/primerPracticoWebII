@@ -1,0 +1,71 @@
+<%- include('../../components/header') %>
+
+<h2>Agregar Horario</h2>
+<% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+<% } %>
+<form method="POST" action="/admin/horarios" class="mb-5">
+    <div class="mb-3">
+        <label>Cancha</label>
+        <select name="cancha_id" class="form-select" required>
+            <option value="">Seleccioná una cancha...</option>
+            <% canchas.forEach(c => { %>
+                <option value="<%= c.id %>"><%= c.nombre %></option>
+            <% }) %>
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Fecha</label>
+        <input type="date" name="fecha" class="form-control" required>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>Hora inicio</label>
+            <input type="time" name="hora_inicio" class="form-control" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label>Hora fin</label>
+            <input type="time" name="hora_fin" class="form-control" required>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar horario</button>
+</form>
+
+<h4>Horarios cargados</h4>
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Cancha</th>
+            <th>Fecha</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Disponible</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% horarios.forEach(h => { %>
+        <tr>
+            <td><%= h.cancha ? h.cancha.nombre : '-' %></td>
+            <td><%= h.fecha %></td>
+            <td><%= h.hora_inicio %></td>
+            <td><%= h.hora_fin %></td>
+            <td><%= h.disponible ? 'Sí' : 'No' %></td>
+            <td>
+                <form method="POST" action="/admin/horarios/<%= h.id %>/eliminar">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar horario?')">
+                        Eliminar
+                    </button>
+                </form>
+            </td>
+        </tr>
+        <% }) %>
+        <% if (horarios.length === 0) { %>
+        <tr>
+            <td colspan="6" class="text-center text-muted">No hay horarios cargados</td>
+        </tr>
+        <% } %>
+    </tbody>
+</table>
+
+<%- include('../../components/footer') %>
