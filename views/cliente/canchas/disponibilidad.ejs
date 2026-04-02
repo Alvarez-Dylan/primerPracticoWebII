@@ -1,0 +1,32 @@
+<%- include('../../components/header') %>
+
+<a href="/canchas" class="btn btn-secondary mb-3">← Volver</a>
+<h2>Horarios disponibles - <%= cancha.nombre %></h2>
+<p class="text-muted">Fecha: <strong><%= fecha %></strong></p>
+
+<% if (horarios.length === 0) { %>
+    <div class="alert alert-warning">
+        No hay horarios disponibles para esta fecha. Probá con otra fecha.
+    </div>
+<% } else { %>
+    <div class="row">
+        <% horarios.forEach(h => { %>
+        <div class="col-md-3 mb-3">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title"><%= h.hora_inicio %> - <%= h.hora_fin %></h5>
+                    <form method="POST" action="/reservas">
+                        <input type="hidden" name="horario_id" value="<%= h.id %>">
+                        <button type="submit" class="btn btn-success w-100"
+                            onclick="return confirm('¿Confirmar reserva?')">
+                            Reservar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <% }) %>
+    </div>
+<% } %>
+
+<%- include('../../components/footer') %>

@@ -1,0 +1,47 @@
+<%- include('../../components/header') %>
+
+<h2>Mis Reservas</h2>
+
+<% if (reservas.length === 0) { %>
+    <div class="alert alert-info">
+        No tenés reservas aún. <a href="/canchas">Ver canchas disponibles</a>
+    </div>
+<% } else { %>
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Cancha</th>
+                <th>Fecha</th>
+                <th>Horario</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% reservas.forEach(r => { %>
+            <tr>
+                <td><%= r.horario && r.horario.cancha ? r.horario.cancha.nombre : '-' %></td>
+                <td><%= r.horario ? r.horario.fecha : '-' %></td>
+                <td><%= r.horario ? r.horario.hora_inicio + ' - ' + r.horario.hora_fin : '-' %></td>
+                <td>
+                    <span class="badge <%= r.estado === 'confirmada' ? 'bg-success' : 'bg-secondary' %>">
+                        <%= r.estado %>
+                    </span>
+                </td>
+                <td>
+                    <% if (r.estado === 'confirmada') { %>
+                    <form method="POST" action="/reservas/<%= r.id %>/cancelar">
+                        <button class="btn btn-sm btn-danger"
+                            onclick="return confirm('¿Cancelar esta reserva?')">
+                            Cancelar
+                        </button>
+                    </form>
+                    <% } %>
+                </td>
+            </tr>
+            <% }) %>
+        </tbody>
+    </table>
+<% } %>
+
+<%- include('../../components/footer') %>

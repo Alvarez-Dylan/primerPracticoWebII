@@ -1,0 +1,61 @@
+<%- include('../../components/header') %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Canchas</h2>
+    <a href="/admin/canchas/nueva" class="btn btn-primary">+ Nueva Cancha</a>
+</div>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Tipo</th>
+            <th>Precio/hora</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% canchas.forEach(c => { %>
+        <tr>
+            <td><%= c.nombre %></td>
+            <td><%= c.tipo ? c.tipo.nombre : '-' %></td>
+            <td>$<%= c.precio_por_hora %></td>
+            <td><%= c.estado %></td>
+            <td>
+                <form method="POST" action="/admin/canchas/<%= c.id %>/eliminar" style="display:inline">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar cancha?')">
+                        Eliminar
+                    </button>
+                </form>
+            </td>
+        </tr>
+        <% }) %>
+        <% if (canchas.length === 0) { %>
+        <tr>
+            <td colspan="5" class="text-center text-muted">No hay canchas registradas</td>
+        </tr>
+        <% } %>
+    </tbody>
+</table>
+
+<hr>
+<h4>Tipos de Cancha</h4>
+<ul class="mb-3">
+    <% tipos.forEach(t => { %>
+        <li><%= t.nombre %></li>
+    <% }) %>
+    <% if (tipos.length === 0) { %>
+        <li class="text-muted">No hay tipos registrados</li>
+    <% } %>
+</ul>
+<form method="POST" action="/admin/tipos" class="row g-2">
+    <div class="col-auto">
+        <input type="text" name="nombre" class="form-control" placeholder="Nuevo tipo (ej: Fútbol)" required>
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-secondary">Agregar tipo</button>
+    </div>
+</form>
+
+<%- include('../../components/footer') %>

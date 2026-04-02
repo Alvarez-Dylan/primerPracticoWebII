@@ -1,0 +1,31 @@
+<%- include('../../components/header') %>
+
+<h2>Canchas disponibles</h2>
+
+<div class="row">
+    <% canchas.forEach(c => { %>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title"><%= c.nombre %></h5>
+                <p class="text-muted"><%= c.tipo ? c.tipo.nombre : '' %></p>
+                <p><strong>$<%= c.precio_por_hora %>/hora</strong></p>
+                <form method="GET" action="/canchas/<%= c.id %>/disponibilidad">
+                    <div class="mb-2">
+                        <label>Elegí una fecha:</label>
+                        <input type="date" name="fecha" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Ver disponibilidad</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <% }) %>
+    <% if (canchas.length === 0) { %>
+    <div class="col-12">
+        <div class="alert alert-info">No hay canchas disponibles en este momento.</div>
+    </div>
+    <% } %>
+</div>
+
+<%- include('../../components/footer') %>
